@@ -1,0 +1,10 @@
+name = "AdventOfCode"
+version = "0.1.0"
+defaultTargets = ["adventofcode"]
+
+[[lean_lib]]
+name = "AdventOfCode"
+
+[[lean_exe]]
+name = "adventofcode"
+root = "Main"
