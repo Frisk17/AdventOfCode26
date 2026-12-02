@@ -2,3 +2,4 @@
 -- Import modules here that should be built as part of the library.
 import AdventOfCode.Basic
 import AdventOfCode.DustyShed
+import AdventOfCode.FulminatingFarmland
