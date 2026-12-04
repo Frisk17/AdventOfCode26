@@ -20,6 +20,8 @@ abbrev EnvM := StateM Env
 
 namespace EnvM
 
+def run (x : EnvM α) (env : Env) : α := x |>.run' env |>.run
+
 def lookup (n : Nat) : EnvM (Option Color) := do
   let env ← get
   return env[n]!
@@ -155,10 +157,10 @@ public def run (filename : System.FilePath) : IO Unit := do
   let results :=
     barcodes.map
       (fun barcode =>
-        (barcode.map Array.toSubarray) >>= shortestRepeating
-          |>.run' #[] |>.run |>.size)
-  let result' := (barcode |>.map Array.toSubarray) >>= shortestRepeating
-                  |>.run' #[] |>.run
+        (barcode.map Array.toSubarray) >>= shortestRepeating |>.run #[] |>.size)
+  let result' :=
+    ((barcode |>.map Array.toSubarray) >>= shortestRepeating)
+      |> flip EnvM.run #[]
   IO.println s!"The total number of instructions required is {results.sum}"
   IO.println s!"The number of instructions required for the big one is {result'.size}"
 
