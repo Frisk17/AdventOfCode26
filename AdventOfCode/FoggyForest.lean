@@ -156,7 +156,7 @@ public def run (filename : System.FilePath) : IO Unit := do
   | some ⟨ _, _, map ⟩ =>
     let n := countSquares map
     IO.println s!"there are {n} squares"
-    IO.println s!"{countRotatedSquares map}"
+    IO.println s!"there are {countRotatedSquares map} rotated squares"
   | none =>
     IO.println "failed to parse"
 
