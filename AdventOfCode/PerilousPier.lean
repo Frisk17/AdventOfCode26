@@ -1,3 +1,5 @@
+module
+
 inductive Color where
   | red
   | orange
