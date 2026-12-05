@@ -5,3 +5,4 @@ import AdventOfCode.DustyShed
 import AdventOfCode.FulminatingFarmland
 import AdventOfCode.FoggyForest
 import AdventOfCode.PerilousPier
+import AdventOfCode.RhythmicFactory
